@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>网页版俄罗斯方块</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>俄罗斯方块</h1>
+      <div class="actions">
+        <button id="startBtn">开始</button>
+        <button id="pauseBtn">暂停</button>
+        <button id="resetBtn">重来</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board-wrap">
+        <canvas id="board" width="300" height="600" aria-label="游戏棋盘" role="img"></canvas>
+        <div class="hint">键位：← → 移动 | ↓ 加速 | ↑/X 旋转 | Z 反向旋转 | 空格 快速下落 | C 暂存 | P 暂停</div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <h2>分数</h2>
+          <div id="score">0</div>
+        </div>
+        <div class="panel">
+          <h2>等级</h2>
+          <div id="level">1</div>
+        </div>
+        <div class="panel">
+          <h2>已消行</h2>
+          <div id="lines">0</div>
+        </div>
+        <div class="panel">
+          <h2>下一个</h2>
+          <canvas id="next" width="120" height="120"></canvas>
+        </div>
+        <div class="panel">
+          <h2>暂存(C)</h2>
+          <canvas id="hold" width="120" height="120"></canvas>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="mobile-controls">
+        <div class="row">
+          <button class="control" data-action="rotate-ccw">Z</button>
+          <button class="control" data-action="rotate-cw">旋转</button>
+          <button class="control" data-action="hold">暂存</button>
+        </div>
+        <div class="row">
+          <button class="control" data-action="left">←</button>
+          <button class="control" data-action="down">↓</button>
+          <button class="control" data-action="right">→</button>
+          <button class="control primary" data-action="hard-drop">落</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="tetris.js"></script>
+</body>
+</html>
